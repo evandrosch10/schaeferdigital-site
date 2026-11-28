@@ -17,30 +17,6 @@ window.ScrollTrigger = ScrollTrigger;
     } else selecionar();
   });
 
-  /* Fita de clientes no toque: tocar no nome abre o cartão (e para a fita); tocar fora fecha */
-  const fitaEl = document.querySelector(".fita");
-  const fecharCartoes = () => fitaEl.querySelectorAll(".cliente.aberto").forEach((c) => c.classList.remove("aberto"));
-  // Mantém o cartão inteiro dentro da tela quando o nome está perto da borda
-  const ajustarCartao = (cli) => {
-    const cartao = cli.querySelector(".cartao"), r = cli.getBoundingClientRect(), larg = cartao.offsetWidth, margem = 20;
-    const esquerda = r.left + r.width / 2 - larg / 2;
-    let d = 0;
-    if (esquerda < margem) d = margem - esquerda;
-    else if (esquerda + larg > window.innerWidth - margem) d = window.innerWidth - margem - (esquerda + larg);
-    cartao.style.setProperty("--desloca", d + "px");
-  };
-  fitaEl.addEventListener("pointerover", (e) => { const c = e.target.closest(".cliente"); if (c && !c.contains(e.relatedTarget)) ajustarCartao(c); });
-  fitaEl.addEventListener("focusin", (e) => { const c = e.target.closest(".cliente"); if (c) ajustarCartao(c); });
-  fitaEl.addEventListener("click", (e) => {
-    if (e.target.closest("a")) return;
-    const c = e.target.closest(".cliente"); if (!c) return;
-    const abrir = !c.classList.contains("aberto");
-    fecharCartoes();
-    if (abrir) { ajustarCartao(c); c.classList.add("aberto"); window.__fita && window.__fita.pausar(); }
-    else window.__fita && window.__fita.retomar();
-  });
-  document.addEventListener("click", (e) => { if (!e.target.closest(".fita") && fitaEl.querySelector(".cliente.aberto")) { fecharCartoes(); window.__fita && window.__fita.retomar(); } });
-
   /* Grade técnica da abertura: acende em amarelo onde o cursor passa */
   const canvas = document.getElementById("grade");
   const ctx = canvas.getContext("2d");
@@ -153,25 +129,6 @@ window.ScrollTrigger = ScrollTrigger;
   decods.slice(1).forEach((el) => { if (abaixo(el)) ocultarDecod(el); });
   gsap.from(".abertura .sub, .abertura .acoes, .abertura .status", { y: 18, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power3.out", delay: 0.5 });
 
-  /* Vitrine: cada site desce devagar dentro da janela; depois o próximo entra com uma cortina */
-  const vTela = document.querySelector(".vit-tela"), vImgs = gsap.utils.toArray(".vit-img");
-  const vDominio = document.querySelector(".vit-dominio"), vCliente = document.querySelector(".vit-cliente"), vSeg = document.querySelector(".vit-seg");
-  const vPontos = gsap.utils.toArray(".vit-pontos i");
-  let vAtual = 0;
-  function mostrarSite(i) {
-    const img = vImgs[i];
-    vImgs.forEach((el, k) => el.classList.toggle("ativa", k === i));
-    vPontos.forEach((el, k) => el.classList.toggle("ativo", k === i));
-    vDominio.textContent = img.dataset.dominio; vCliente.textContent = img.dataset.cliente; vSeg.textContent = img.dataset.seg;
-    const curso = Math.max(0, img.offsetHeight - vTela.clientHeight);
-    gsap.timeline({ onComplete: () => { vAtual = (i + 1) % vImgs.length; mostrarSite(vAtual); } })
-      .fromTo(img, { clipPath: "inset(0 0 100% 0)", y: 0 }, { clipPath: "inset(0 0 0% 0)", duration: 0.7, ease: "power3.inOut" })
-      .to(img, { y: -curso, duration: Math.max(4, curso / 140), ease: "power1.inOut" }, "+=0.6")
-      .to({}, { duration: 0.8 });
-  }
-  const iniciarVitrine = () => mostrarSite(0);
-  if (vImgs[0].complete) iniciarVitrine(); else vImgs[0].addEventListener("load", iniciarVitrine, { once: true });
-
   /* Botões magnéticos */
   if (!toque) {
     document.querySelectorAll("[data-magnetico]").forEach((b) => {
@@ -253,23 +210,6 @@ window.ScrollTrigger = ScrollTrigger;
       etapas.forEach((e) => e.classList.toggle("ativa", e.offsetTop + 8 <= ponta));
     }
   });
-
-  // Fita de clientes: o grupo se repete até cobrir a tela, corre em loop e para quando o mouse (ou o foco) entra
-  const fita = document.querySelector(".fita"), trilho = fita.querySelector(".fita-trilho"), grupo = trilho.querySelector(".fita-grupo");
-  const base = [...grupo.children];
-  const marcarCopia = (n) => { n.setAttribute("aria-hidden", "true"); n.setAttribute("tabindex", "-1"); n.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1")); };
-  let guarda = 0;
-  while (grupo.scrollWidth < window.innerWidth * 1.2 && guarda++ < 20) base.forEach((n) => { const c = n.cloneNode(true); marcarCopia(c); grupo.append(c); });
-  const grupo2 = grupo.cloneNode(true); grupo2.querySelectorAll(".cliente").forEach(marcarCopia); trilho.append(grupo2);
-  const fitaTween = gsap.to(trilho, { x: () => -grupo.offsetWidth, duration: () => grupo.offsetWidth / 55, ease: "none", repeat: -1, invalidateOnRefresh: true });
-  const algumAberto = () => !!fita.querySelector(".cliente.aberto");
-  const pausar = () => gsap.to(fitaTween, { timeScale: 0, duration: 0.45, ease: "power2.out", overwrite: true });
-  const retomar = () => { if (!algumAberto()) gsap.to(fitaTween, { timeScale: 1, duration: 0.8, ease: "power2.in", overwrite: true }); };
-  fita.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") pausar(); });
-  fita.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") retomar(); });
-  fita.addEventListener("focusin", pausar);
-  fita.addEventListener("focusout", (e) => { if (!fita.contains(e.relatedTarget)) retomar(); });
-  window.__fita = { pausar, retomar };
 
   // Posições recalculadas depois que a fonte carrega: antes disso os gatilhos ficam deslocados
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
