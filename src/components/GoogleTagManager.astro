@@ -1,0 +1,23 @@
+---
+// Google Tag Manager da Schaefer Digital (contêiner schaeferdigital.com.br)
+const GTM_ID = "GTM-NXBJ3XVH";
+---
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // LGPD: cookies de análise e de anúncio começam negados até existir um aviso de consentimento
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+  gtag('js', new Date());
+
+  // Clique em qualquer link do WhatsApp vira o evento "clique_whatsapp" no GTM
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (link) dataLayer.push({ event: 'clique_whatsapp', link_url: link.href });
+  });
+</script>
+<script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}></script>

@@ -3,6 +3,7 @@ import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "../styles/global.css";
+import GoogleTagManager from "../components/GoogleTagManager.astro";
 
 // Title até 60 caracteres, com o que eu faço e a cidade primeiro
 const titulo = "Sistemas e Sites em Santa Cruz do Sul | Schaefer Digital";
@@ -53,6 +54,7 @@ const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    <GoogleTagManager />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
