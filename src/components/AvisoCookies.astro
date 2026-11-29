@@ -1,0 +1,58 @@
+---
+// Aviso de cookies (LGPD). A escolha fica salva no navegador em "sd-cookies" ("aceito" ou "recusado").
+// O padrão negado e a leitura da escolha salva ficam em GoogleTagManager.astro, antes do GTM carregar.
+---
+<section id="aviso-cookies" class="aviso-cookies" aria-label="Aviso de cookies" hidden>
+  <p class="mono rotulo">Cookies</p>
+  <p class="texto">Uso cookies de análise para entender como as pessoas chegam ao site e melhorar o que você encontra aqui. Nada é usado para anúncios.</p>
+  <div class="acoes-cookies">
+    <button type="button" class="botao botao-cheio botao-pequeno" data-cookies="aceito">Aceitar</button>
+    <button type="button" class="botao botao-vazado botao-pequeno" data-cookies="recusado">Recusar</button>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var aviso = document.getElementById('aviso-cookies');
+    var CHAVE = 'sd-cookies';
+    var salvo = null;
+    try { salvo = localStorage.getItem(CHAVE); } catch (e) {}
+    if (salvo !== 'aceito' && salvo !== 'recusado') aviso.hidden = false;
+
+    aviso.addEventListener('click', function (e) {
+      var botao = e.target.closest('[data-cookies]');
+      if (!botao) return;
+      var escolha = botao.dataset.cookies;
+      try { localStorage.setItem(CHAVE, escolha); } catch (e) {}
+      if (typeof gtag === 'function') {
+        gtag('consent', 'update', { analytics_storage: escolha === 'aceito' ? 'granted' : 'denied' });
+      }
+      aviso.hidden = true;
+    });
+
+    // Qualquer elemento com data-abrir-cookies reabre o aviso para mudar a escolha
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-abrir-cookies]')) { aviso.hidden = false; aviso.querySelector('button').focus(); }
+    });
+  })();
+</script>
+
+<style>
+  .aviso-cookies {
+    position: fixed;
+    z-index: 50;
+    left: var(--gutter-l);
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    width: min(26rem, calc(100vw - var(--gutter-l) - var(--gutter-r)));
+    padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+    background: var(--grafite);
+    color: var(--gelo);
+    border: 1px solid var(--linha-escura);
+    box-shadow: inset 6px 0 0 var(--amarelo), 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  .aviso-cookies[hidden] { display: none; }
+  .rotulo { margin: 0 0 .5rem; color: var(--amarelo); text-transform: uppercase; }
+  .texto { margin: 0 0 1rem; font-size: .92rem; line-height: 1.5; color: var(--claro-suave); }
+  .acoes-cookies { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .acoes-cookies .botao { flex: 1 1 0; justify-content: center; }
+</style>

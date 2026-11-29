@@ -5,9 +5,12 @@ const GTM_ID = "GTM-NXBJ3XVH";
 <script is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  // LGPD: cookies de análise e de anúncio começam negados até existir um aviso de consentimento
+  // LGPD: cookies de análise começam negados, a menos que o visitante já tenha aceitado no aviso (AvisoCookies.astro).
+  // Cookies de anúncio ficam sempre negados: o site não usa anúncios.
+  var aceitou = false;
+  try { aceitou = localStorage.getItem('sd-cookies') === 'aceito'; } catch (e) {}
   gtag('consent', 'default', {
-    analytics_storage: 'denied',
+    analytics_storage: aceitou ? 'granted' : 'denied',
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',

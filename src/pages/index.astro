@@ -4,6 +4,7 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "../styles/global.css";
 import GoogleTagManager from "../components/GoogleTagManager.astro";
+import AvisoCookies from "../components/AvisoCookies.astro";
 
 // Title até 60 caracteres, com o que eu faço e a cidade primeiro
 const titulo = "Sistemas e Sites em Santa Cruz do Sul | Schaefer Digital";
@@ -251,9 +252,11 @@ const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
 <footer class="rodape escuro">
   <div class="faixa-int">
     <svg class="logo" viewBox="0 0 1034.8 260" role="img" aria-label="Schaefer Digital"><use href="#logo-sd"/></svg>
-    <p>© 2026 Schaefer Digital · Evandro Schaefer, analista de IA</p>
+    <p>© 2026 Schaefer Digital · Evandro Schaefer, analista de IA · <button type="button" class="link-cookies" data-abrir-cookies>Cookies</button></p>
   </div>
 </footer>
+
+<AvisoCookies />
 
 
     <script>
