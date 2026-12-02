@@ -7,8 +7,8 @@ import GoogleTagManager from "../components/GoogleTagManager.astro";
 import AvisoCookies from "../components/AvisoCookies.astro";
 
 // Title até 60 caracteres, com o que eu faço e a cidade primeiro
-const titulo = "Sistemas e Sites em Santa Cruz do Sul | Schaefer Digital";
-const descricao = "Sistemas sob medida, perfil no Google e sites para pequenas e médias empresas. Atendimento direto com Evandro Schaefer, em Santa Cruz do Sul/RS.";
+const titulo = "Sistemas sob Medida em Santa Cruz do Sul | Schaefer Digital";
+const descricao = "Sistemas sob medida para quem toca um negócio e ainda trabalha em planilha e papel. Atendimento direto com Evandro Schaefer, em Santa Cruz do Sul/RS.";
 const url = "https://schaeferdigital.com.br";
 const canonical = new URL(Astro.url.pathname, url).href;
 const imagem = `${url}/og.jpg`;
@@ -105,9 +105,9 @@ const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
     <canvas id="grade" aria-hidden="true"></canvas>
     <div class="faixa-int">
       <div class="abertura-texto">
-        <p class="coord mono"><span>Sistemas, Google Meu Negócio e sites · Santa Cruz do Sul/RS</span></p>
-        <h1 class="titulo" data-decodificar>Sistemas e sites que trabalham pelo seu negócio.</h1>
-        <p class="sub">Desenvolvo sistemas sob medida, deixo o seu perfil no Google completo e crio sites para pequenas e médias empresas. Você fala direto comigo, do primeiro contato à entrega.</p>
+        <p class="coord mono"><span>Sistemas sob medida · Santa Cruz do Sul/RS</span></p>
+        <h1 class="titulo" data-decodificar>A gestão do seu negócio à altura do que você já construiu.</h1>
+        <p class="sub">Troco planilha, papel e mensagem solta por um sistema feito do jeito que o seu negócio funciona. Você passa a ver tudo com clareza, confia nos números e fala direto comigo, do primeiro contato à entrega.</p>
         <div class="acoes">
           <a class="botao botao-cheio" data-magnetico href="https://wa.me/5551991556819?text=Ol%C3%A1%2C%20Evandro!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ico-whats"/></svg>Conversar pelo WhatsApp</a>
           <a class="botao botao-vazado" data-magnetico href="#servicos">Ver serviços</a>
@@ -121,14 +121,14 @@ const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
   <section class="servicos" id="servicos" aria-labelledby="t-servicos">
     <div class="faixa-int">
       <header class="cab-secao"><div>
-        <h2 class="titulo-2" id="t-servicos">Três frentes para o seu negócio funcionar melhor e ser encontrado.</h2>
+        <h2 class="titulo-2" id="t-servicos">Primeiro, o seu negócio organizado. Depois, encontrado.</h2>
       </div></header>
 
       <article class="servico">
         <div class="servico-texto">
           <h3>Sistemas sob medida</h3>
-          <p>Quando planilha, papel e mensagem solta já não dão conta, um sistema organiza a rotina do jeito que o seu negócio funciona.</p>
-          <ul class="itens"><li>Cadastros, agendas, controles e relatórios</li><li>Feito a partir do seu processo</li><li>Acesso pelo computador e pelo celular</li><li>Acompanhamento depois da entrega</li></ul>
+          <p>Quando planilha, papel e mensagem solta já não dão conta, um sistema feito para a sua rotina acaba com a conta que não fecha e devolve tempo a você e à sua equipe.</p>
+          <ul class="itens"><li>Orçamentos, contratos, financeiro e relatórios</li><li>Feito a partir do jeito que você já trabalha</li><li>Acesso pelo computador e pelo celular</li><li>Inteligência artificial onde ela poupa trabalho de verdade</li><li>Acompanhamento depois da entrega</li></ul>
         </div>
         <div class="modulo" data-demo="sis">
           <div class="modulo-barra"><span class="mono">demo · sistema</span><button class="repetir" type="button" id="rep-sis">↻ Repetir</button></div>
@@ -207,7 +207,7 @@ const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
         <div class="etapa" role="listitem"><span class="num">01</span><h3>Conversa</h3><p>Você me conta como o negócio funciona e o que precisa resolver. Pelo WhatsApp, por videochamada ou pessoalmente em Santa Cruz do Sul.</p></div>
         <div class="etapa" role="listitem"><span class="num">02</span><h3>Proposta</h3><p>Você recebe por escrito o que vai ser feito, o prazo e o investimento, antes de qualquer compromisso.</p></div>
         <div class="etapa" role="listitem"><span class="num">03</span><h3>Desenvolvimento</h3><p>Construo e mostro o andamento. Você revisa e pede ajustes antes de qualquer coisa ir ao ar.</p></div>
-        <div class="etapa" role="listitem"><span class="num">04</span><h3>Entrega e acompanhamento</h3><p>Publico, explico como usar e continuo por perto para os ajustes que aparecerem.</p></div>
+        <div class="etapa" role="listitem"><span class="num">04</span><h3>Entrega e acompanhamento</h3><p>Coloco no ar, ensino você e a sua equipe a usar e continuo por perto para os ajustes que aparecerem.</p></div>
       </div>
       <div class="direto">
         <p>Sem intermediário: <em>quem atende é quem desenvolve.</em></p>
@@ -224,14 +224,15 @@ const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
       <div class="quem-texto">
         <h2 class="quem-rotulo" id="t-quem">Quem faz</h2>
         <p class="frase">Mais de dez anos cuidando de tecnologia que não pode parar.</p>
-        <p>Sou Evandro Schaefer, profissional de TI em Santa Cruz do Sul. Passei uma década entre infraestrutura e desenvolvimento de sistemas, mantendo no ar o que as empresas não podem perder. Hoje uso essa experiência, junto com inteligência artificial, para criar sistemas e sites com o mesmo cuidado com segurança e estabilidade.</p>
+        <p>Sou Evandro Schaefer, profissional de TI em Santa Cruz do Sul. Passei uma década entre infraestrutura e desenvolvimento de sistemas, mantendo no ar o que as empresas não podem perder. Hoje uso essa experiência, junto com inteligência artificial, para criar sistemas que resolvem problemas reais de quem toca um negócio, com o mesmo cuidado com segurança e estabilidade.</p>
+        <p>Gosto de ver um negócio usando, no dia a dia, algo que eu construí. É por isso que cuido de cada detalhe.</p>
         <ul class="credenciais">
           <li><b>10+ anos</b><span>em TI, de infraestrutura a desenvolvimento</span></li>
           <li><b>Graduação</b><span>em Sistemas para Internet</span></li>
           <li><b>MBA</b><span>em Cibersegurança</span></li>
           <li><b>Hoje</b><span>desenvolvimento com inteligência artificial</span></li>
         </ul>
-        <p>Você fala direto com quem projeta, desenvolve e cuida do seu site depois que ele vai ao ar.</p>
+        <p>Você fala direto com quem projeta, desenvolve e cuida do seu sistema depois que ele vai ao ar.</p>
       </div>
     </div>
   </section>
@@ -239,8 +240,8 @@ const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
   <section class="contato" id="contato" aria-labelledby="t-contato">
     <div class="faixa-int">
       <div class="contato-texto">
-        <h2 class="titulo" id="t-contato">Vamos conversar sobre o seu projeto?</h2>
-        <p>Me conte o que você precisa. Respondo pessoalmente pelo WhatsApp e, se fizer sentido, marcamos uma conversa.</p>
+        <h2 class="titulo" id="t-contato">Me conte o que ainda está no papel.</h2>
+        <p>Me diga o que mais toma tempo na sua rotina hoje. Respondo pessoalmente pelo WhatsApp e, se fizer sentido, marcamos uma conversa.</p>
         <div class="acoes"><a class="botao botao-cheio" data-magnetico href="https://wa.me/5551991556819?text=Ol%C3%A1%2C%20Evandro!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ico-whats"/></svg>Conversar pelo WhatsApp</a></div>
       </div>
       <div class="dados">
